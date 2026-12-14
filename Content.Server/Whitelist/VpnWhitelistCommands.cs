@@ -31,23 +31,23 @@ public sealed partial class AddVpnWhitelistCommand : LocalizedCommands
             var isWhitelisted = await _dbManager.GetVpnWhitelistStatusAsync(guid);
             if (isWhitelisted)
             {
-                shell.WriteLine(Loc.GetString("cmd-whitelistadd-existing", ("username", data.Username)));
+                shell.WriteLine(Loc.GetString("cmd-vpnadd-existing", ("username", data.Username)));
                 return;
             }
 
             await _dbManager.AddToVpnWhitelistAsync(guid);
-            shell.WriteLine(Loc.GetString("cmd-whitelistadd-added", ("username", data.Username)));
+            shell.WriteLine(Loc.GetString("cmd-vpnadd-added", ("username", data.Username)));
             return;
         }
 
-        shell.WriteError(Loc.GetString("cmd-whitelistadd-not-found", ("username", args[0])));
+        shell.WriteError(Loc.GetString("cmd-vpnadd-not-found", ("username", args[0])));
     }
 
     public override CompletionResult GetCompletion(IConsoleShell shell, string[] args)
     {
         if (args.Length == 1)
         {
-            return CompletionResult.FromHint(Loc.GetString("cmd-whitelistadd-arg-player"));
+            return CompletionResult.FromHint(Loc.GetString("cmd-vpnadd-arg-player"));
         }
 
         return CompletionResult.Empty;
@@ -80,23 +80,23 @@ public sealed partial class RemoveVpnWhitelistCommand : LocalizedCommands
             var isWhitelisted = await _dbManager.GetVpnWhitelistStatusAsync(guid);
             if (!isWhitelisted)
             {
-                shell.WriteLine(Loc.GetString("cmd-whitelistremove-existing", ("username", data.Username)));
+                shell.WriteLine(Loc.GetString("cmd-vpnremove-existing", ("username", data.Username)));
                 return;
             }
 
             await _dbManager.RemoveFromVpnWhitelistAsync(guid);
-            shell.WriteLine(Loc.GetString("cmd-whitelistremove-removed", ("username", data.Username)));
+            shell.WriteLine(Loc.GetString("cmd-vpnremove-removed", ("username", data.Username)));
             return;
         }
 
-        shell.WriteError(Loc.GetString("cmd-whitelistremove-not-found", ("username", args[0])));
+        shell.WriteError(Loc.GetString("cmd-vpnremove-not-found", ("username", args[0])));
     }
 
     public override CompletionResult GetCompletion(IConsoleShell shell, string[] args)
     {
         if (args.Length == 1)
         {
-            return CompletionResult.FromHint(Loc.GetString("cmd-whitelistremove-arg-player"));
+            return CompletionResult.FromHint(Loc.GetString("cmd-vpnremove-arg-player"));
         }
 
         return CompletionResult.Empty;

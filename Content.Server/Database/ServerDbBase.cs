@@ -1003,6 +1003,33 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
 
         #endregion
 
+        #region VPN Whitelist
+
+        public async Task<bool> GetVpnWhitelistStatusAsync(NetUserId player)
+        {
+            await using var db = await GetDb();
+
+            return await db.DbContext.VpnWhitelist.AnyAsync(w => w.UserId == player);
+        }
+
+        public async Task AddToVpnWhitelistAsync(NetUserId player)
+        {
+            await using var db = await GetDb();
+
+            db.DbContext.VpnWhitelist.Add(new VpnWhitelist { UserId = player });
+            await db.DbContext.SaveChangesAsync();
+        }
+
+        public async Task RemoveFromVpnWhitelistAsync(NetUserId player)
+        {
+            await using var db = await GetDb();
+            var entry = await db.DbContext.VpnWhitelist.SingleAsync(w => w.UserId == player);
+            db.DbContext.VpnWhitelist.Remove(entry);
+            await db.DbContext.SaveChangesAsync();
+        }
+
+        #endregion
+
         #region Whitelist
 
         public async Task<bool> GetWhitelistStatusAsync(NetUserId player)

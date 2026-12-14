@@ -341,10 +341,14 @@ namespace Content.Server.Connection
             // ALWAYS keep this at the end, to preserve the API limit.
             if (_cfg.GetCVar(CCVars.GameIPIntelEnabled) && adminData == null)
             {
-                var result = await _ipintel.IsVpnOrProxy(e);
+                // You shall not pass.
+                if (!await IsVpnWhitelisted(e.UserData, _sawmill))
+                {
+                    var result = await _ipintel.IsVpnOrProxy(e);
 
-                if (result.IsBad)
-                    return (ConnectionDenyReason.IPChecks, result.Reason, null);
+                    if (result.IsBad)
+                        return (ConnectionDenyReason.IPChecks, result.Reason, null);
+                }
             }
 
             return null;

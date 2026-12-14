@@ -222,6 +222,16 @@ namespace Content.Server.Database
 
         #endregion
 
+        #region VPN Whitelist
+
+        Task<bool> GetVpnWhitelistStatusAsync(NetUserId player);
+
+        Task AddToVpnWhitelistAsync(NetUserId player);
+
+        Task RemoveFromVpnWhitelistAsync(NetUserId player);
+
+        #endregion
+
         #region Whitelist
 
         Task<bool> GetWhitelistStatusAsync(NetUserId player);
@@ -763,6 +773,24 @@ namespace Content.Server.Database
         {
             DbReadOpsMetric.Inc();
             return RunDbCommand(() => _db.CountAdminLogs(round));
+        }
+
+        public Task<bool> GetVpnWhitelistStatusAsync(NetUserId player)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetVpnWhitelistStatusAsync(player));
+        }
+
+        public Task AddToVpnWhitelistAsync(NetUserId player)
+        {
+            DbWriteOpsMetric.Inc();
+            return RunDbCommand(() => _db.AddToVpnWhitelistAsync(player));
+        }
+
+        public Task RemoveFromVpnWhitelistAsync(NetUserId player)
+        {
+            DbWriteOpsMetric.Inc();
+            return RunDbCommand(() => _db.RemoveFromVpnWhitelistAsync(player));
         }
 
         public Task<bool> GetWhitelistStatusAsync(NetUserId player)

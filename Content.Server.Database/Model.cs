@@ -28,6 +28,7 @@ namespace Content.Server.Database
         public DbSet<Server> Server { get; set; } = null!;
         public DbSet<AdminLog> AdminLog { get; set; } = null!;
         public DbSet<AdminLogPlayer> AdminLogPlayer { get; set; } = null!;
+        public DbSet<VpnWhitelist> VpnWhitelist { get; set; } = null!;
         public DbSet<Whitelist> Whitelist { get; set; } = null!;
         public DbSet<Blacklist> Blacklist { get; set; } = null!;
         public DbSet<Ban> Ban { get; set; } = default!;
@@ -523,6 +524,12 @@ namespace Content.Server.Database
         public List<Ban> AdminServerBansCreated { get; set; } = null!;
         public List<Ban> AdminServerBansLastEdited { get; set; } = null!;
         public List<RoleWhitelist> JobWhitelists { get; set; } = null!;
+    }
+
+    [Table("vpn_whitelist")]
+    public class VpnWhitelist
+    {
+        [Required, Key] public Guid UserId { get; set; }
     }
 
     [Table("whitelist")]

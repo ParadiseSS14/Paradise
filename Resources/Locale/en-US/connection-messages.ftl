@@ -1,4 +1,18 @@
-﻿cmd-whitelistadd-desc = Adds the player with the given username to the server whitelist.
+﻿cmd-vpnadd-desc = Adds the player with the given username to the server VPN whitelist.
+cmd-vpnadd-help = Usage: vpnadd <username or User ID>
+cmd-vpnadd-existing = {$username} is already on the VPN whitelist!
+cmd-vpnadd-added = {$username} added to the VPN whitelist
+cmd-vpnadd-not-found = Unable to find '{$username}'
+cmd-vpnadd-arg-player = [player]
+
+cmd-vpnremove-desc = Removes the player with the given username from the server VPN whitelist.
+cmd-vpnremove-help = Usage: vpnremove <username or User ID>
+cmd-vpnremove-existing = {$username} is not on the VPN whitelist!
+cmd-vpnremove-removed = {$username} removed from the VPN whitelist
+cmd-vpnremove-not-found = Unable to find '{$username}'
+cmd-vpnremove-arg-player = [player]
+
+cmd-whitelistadd-desc = Adds the player with the given username to the server whitelist.
 cmd-whitelistadd-help = Usage: whitelistadd <username or User ID>
 cmd-whitelistadd-existing = {$username} is already on the whitelist!
 cmd-whitelistadd-added = {$username} added to the whitelist
